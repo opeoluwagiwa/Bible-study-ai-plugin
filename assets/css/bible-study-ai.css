@@ -1,0 +1,22 @@
+/* Add to the end of the file */
+
+/* Toast Notification */
+.bsa-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #10B981;
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 50;
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: all 0.3s ease;
+}
+
+.bsa-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
