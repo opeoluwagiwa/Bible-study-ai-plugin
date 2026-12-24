@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: [ '8.3', '8.5' ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: phpunit:12
+      - run: phpunit
+
+  integration:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - { wp: '7.0', php: '8.1' }
+          - { wp: '7.2', php: '8.5' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run inside WordPress
+        run: >
+          npx --yes @wp-playground/cli@3 run-blueprint --wp=${{ matrix.wp }} --php=${{ matrix.php }}
+          --mount=.:/wordpress/wp-content/plugins/bible-study-ai
+          --mount=./tests/integration/fake-provider.php:/wordpress/wp-content/mu-plugins/fake-provider.php
+          --mount=./tests/integration/results:/results
+          --blueprint=tests/integration/blueprint.json
+      - if: always()
+        run: cat tests/integration/results/results.txt

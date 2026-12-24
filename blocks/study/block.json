@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bible-study-ai/study",
+	"version": "2.0.0",
+	"title": "Bible Study",
+	"category": "widgets",
+	"icon": "book-alt",
+	"description": "A Bible study assistant that checks every verse it cites.",
+	"keywords": [ "bible", "ai", "scripture" ],
+	"textdomain": "bible-study-ai",
+	"supports": {
+		"autoRegister": true,
+		"align": [ "wide", "full" ],
+		"html": false,
+		"multiple": false
+	},
+	"render": "file:./render.php",
+	"viewScriptModule": "file:./view.js",
+	"style": "file:./style.css"
+}

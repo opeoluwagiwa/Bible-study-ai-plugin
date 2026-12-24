@@ -1,0 +1,287 @@
+/*
+ * Colours are mixed from the theme's own text colour, so the block fits light and
+ * dark themes. The one fixed hue is rubric red, the ink scribes used for verse numbers.
+ */
+.bsa {
+	--bsa-line: color-mix(in srgb, currentColor 18%, transparent);
+	--bsa-tint: color-mix(in srgb, currentColor 5%, transparent);
+	--bsa-quiet: color-mix(in srgb, currentColor 72%, transparent);
+	--bsa-rubric: color-mix(in srgb, #c22f1f 82%, currentColor);
+	container-type: inline-size;
+	line-height: 1.6;
+}
+
+.bsa [hidden] {
+	display: none;
+}
+
+.bsa h2,
+.bsa h3,
+.bsa p {
+	margin: 0;
+}
+
+.bsa-bar,
+.bsa-head,
+.bsa-submit,
+.bsa-tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.25rem;
+	align-items: center;
+}
+
+.bsa-bar,
+.bsa-head {
+	justify-content: space-between;
+	margin-block-end: 1.5rem;
+}
+
+.bsa-modes {
+	display: flex;
+	gap: 1.25rem;
+}
+
+.bsa-modes button,
+.bsa-link {
+	min-height: 2.75rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.bsa-modes button {
+	border-block-end: 2px solid transparent;
+	color: var(--bsa-quiet);
+}
+
+.bsa-modes button[aria-pressed="true"] {
+	border-color: var(--bsa-rubric);
+	color: inherit;
+}
+
+.bsa-link {
+	font-size: 0.875em;
+	text-decoration: underline;
+	text-decoration-color: var(--bsa-line);
+	text-underline-offset: 0.25em;
+}
+
+.bsa-link:hover,
+.bsa-link[aria-pressed="true"] {
+	text-decoration-color: currentColor;
+}
+
+.bsa-link[aria-pressed="true"] {
+	font-weight: 700;
+}
+
+.bsa :is(button, summary, textarea, input):focus-visible {
+	outline: 2px solid var(--bsa-rubric);
+	outline-offset: 2px;
+}
+
+.bsa summary {
+	cursor: pointer;
+}
+
+.bsa-saved {
+	position: relative;
+}
+
+.bsa-saved ul {
+	max-height: 18rem;
+	margin: 0.5rem 0 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+
+.bsa .bsa-title {
+	font-size: 1.5rem;
+	line-height: 1.25;
+	text-wrap: balance;
+}
+
+.bsa-status:not(:empty) {
+	margin-block-end: 1rem;
+	overflow-wrap: anywhere;
+}
+
+.bsa-status.is-error {
+	padding-inline-start: 0.75rem;
+	border-inline-start: 3px solid var(--bsa-rubric);
+}
+
+.bsa.is-busy .bsa-status {
+	animation: bsa-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes bsa-pulse {
+	50% {
+		opacity: 0.5;
+	}
+}
+
+.bsa-content > * {
+	margin-block-end: 1.5rem;
+}
+
+.bsa-question {
+	padding: 1rem;
+	background: var(--bsa-tint);
+}
+
+.bsa-question p {
+	white-space: pre-line;
+}
+
+.bsa-question h3,
+.bsa-answer h3 {
+	color: var(--bsa-quiet);
+	font: inherit;
+	font-size: 0.875em;
+}
+
+/* Like the reference column in a study Bible: passages sit beside the text that cites them. */
+.bsa-answer {
+	display: grid;
+	gap: 1.5rem 2rem;
+}
+
+@container (min-width: 44rem) {
+	.bsa-answer:has(.bsa-passages) {
+		grid-template-columns: minmax(0, 1fr) 17rem;
+	}
+}
+
+.bsa-answer-text {
+	min-width: 0;
+	max-width: 65ch;
+	overflow-wrap: break-word;
+}
+
+.bsa .bsa-answer-text > * + * {
+	margin-block-start: 0.75rem;
+}
+
+.bsa-answer-text :is(ul, ol) {
+	padding-inline-start: 1.5rem;
+}
+
+.bsa-passages {
+	align-self: start;
+	border-block-start: 1px solid var(--bsa-line);
+	font-size: 0.9375em;
+}
+
+.bsa-passage {
+	padding-block: 0.625rem;
+	border-block-end: 1px solid var(--bsa-line);
+}
+
+.bsa-passage summary span {
+	color: var(--bsa-quiet);
+	font-size: 0.875em;
+}
+
+.bsa-passage:is(.is-misquoted, .is-not_found) summary span {
+	color: var(--bsa-rubric);
+	font-weight: 600;
+}
+
+.bsa .bsa-verses {
+	margin-block-start: 0.5rem;
+}
+
+.bsa-verses sup,
+.bsa-ref {
+	color: var(--bsa-rubric);
+}
+
+.bsa-verses sup {
+	font-size: 0.7em;
+	font-weight: 700;
+	line-height: 0;
+}
+
+.bsa-plan {
+	display: grid;
+	padding: 0;
+	list-style: none;
+}
+
+.bsa-plan li {
+	display: grid;
+	gap: 0.375rem;
+	max-width: 65ch;
+	padding-block: 1.25rem;
+	border-block-start: 1px solid var(--bsa-line);
+}
+
+.bsa .bsa-plan h3 {
+	font-size: 1.125rem;
+}
+
+.bsa-plan .bsa-passage {
+	border: 0;
+}
+
+.bsa-reflect {
+	font-style: italic;
+}
+
+.bsa-field label {
+	display: block;
+	margin-block-end: 0.375rem;
+}
+
+.bsa-form textarea,
+.bsa-days input {
+	box-sizing: border-box;
+	padding: 0.75rem;
+	border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+	border-radius: 0;
+	background: transparent;
+	color: inherit;
+	/* Below 16px, iOS zooms the page when the field is focused. */
+	font: inherit;
+	font-size: max(1rem, 1em);
+}
+
+.bsa-form textarea {
+	width: 100%;
+	resize: vertical;
+}
+
+.bsa-days input {
+	width: 5rem;
+	padding-block: 0.5rem;
+}
+
+.bsa-submit {
+	justify-content: flex-end;
+	margin-block-start: 0.75rem;
+}
+
+.bsa-submit button:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+.bsa-note {
+	max-width: 65ch;
+	padding-block-start: 1.5rem;
+	color: var(--bsa-quiet);
+	font-size: 0.875em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bsa.is-busy .bsa-status {
+		animation: none;
+	}
+}
